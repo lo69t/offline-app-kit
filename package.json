@@ -1,0 +1,12 @@
+{
+  "name": "offline-app-kit",
+  "version": "1.0.0",
+  "description": "قالب يحول برنامج ويب صغير إلى برنامج ويندوز مثبت يعمل بدون إنترنت",
+  "main": "lib/activation.js",
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "node --test"
+  },
+  "keywords": ["offline", "windows", "installer", "activation", "node"],
+  "license": "MIT"
+}

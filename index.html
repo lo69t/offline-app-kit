@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>offline-app-kit — برنامج ويب يشتغل على ويندوز بدون إنترنت</title>
+<meta name="description" content="قالب يحوّل برنامج ويب صغير إلى برنامج ويندوز مثبّت: سيرفر محلي، مشغّل مخفي، مثبّت، وتنشيط بدون إنترنت.">
+<style>
+  :root{--ink:#111827;--soft:#4B5563;--muted:#6B7280;--line:#E5E7EB;--bg:#F9FAFB;--card:#fff;--brand:#0B5F4F;--brand-soft:#E7F3F0;--gold:#C9A227}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.85;font-size:17px}
+  .wrap{width:min(900px,92vw);margin:0 auto}
+  header{background:linear-gradient(150deg,#0A2E27,#0B5F4F);color:#fff;padding:34px 0 40px;border-bottom:4px solid var(--gold)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand b{font-size:24px;letter-spacing:.3px}
+  .brand span{display:block;font-size:13px;opacity:.78;margin-top:-4px}
+  .mark{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:18px}
+  header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:7px 14px;border-radius:999px;font-size:14px}
+  main{padding:34px 0 60px}
+  h1{font-size:clamp(24px,3.8vw,34px);margin:0 0 8px;line-height:1.4}
+  .lead{color:var(--muted);margin:0 0 26px}
+  h2{font-size:clamp(19px,2.2vw,24px);margin:34px 0 12px}
+  p{color:var(--soft);margin:0 0 12px;max-width:70ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .piece{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+  .piece b{display:block;font-size:16px;margin-bottom:4px}
+  .piece code{font-size:13px;color:var(--brand);direction:ltr;display:inline-block}
+  .piece p{font-size:15px;margin:6px 0 0;color:var(--muted)}
+  pre{background:#111827;color:#E5EAF2;padding:18px 20px;border-radius:14px;overflow-x:auto;direction:ltr;text-align:left;font-size:13.5px;line-height:1.7;margin:12px 0}
+  pre .c{color:#8FB0CF}
+  ol{padding-inline-start:20px;color:var(--soft)}
+  ol li{margin-bottom:8px}
+  .note{background:var(--brand-soft);border:1px solid #C9E2DB;border-radius:14px;padding:16px 18px;font-size:15.5px;color:#0A3A31}
+  footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">⏻</div>
+      <div>
+        <b>offline-app-kit</b>
+        <span>برنامج ويب، يشتغل على جهاز العميل، بدون إنترنت</span>
+      </div>
+    </div>
+    <a href="https://github.com/lo69t/offline-app-kit">الكود على GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>من صفحة ويب إلى برنامج ويندوز مثبّت</h1>
+  <p class="lead">
+    القالب ده بياخد برنامج ويب صغير (HTML و JavaScript) ويحوّله لبرنامج ويندوز عادي:
+    أيقونة على سطح المكتب، سيرفر محلي بيشتغل في الخلفية، مثبّت، وتنشيط بدون إنترنت.
+    من غير سيرفر سحابي، ومن غير ما بيانات العميل تطلع من جهازه.
+  </p>
+
+  <div class="grid">
+    <div class="piece">
+      <b>السيرفر المحلي</b>
+      <code>app/server.js</code>
+      <p>سيرفر HTTP صغير على 127.0.0.1 بس، بيقدّم ملفات <code>app/public</code>. بدون اعتماديات، ولو البورت مشغول بيجرّب اللي بعده.</p>
+    </div>
+    <div class="piece">
+      <b>المشغّل</b>
+      <code>launcher/launch.vbs</code>
+      <p>بيشغّل السيرفر من غير نافذة سوداء، وبيستخدم نسخة Node المحمولة اللي جوه البرنامج.</p>
+    </div>
+    <div class="piece">
+      <b>المثبّت</b>
+      <code>installer/setup.iss</code>
+      <p>سكربت Inno Setup: بينسخ الملفات، يعمل أيقونة على سطح المكتب، ويضيف إلغاء تنصيب.</p>
+    </div>
+    <div class="piece">
+      <b>التنشيط بدون إنترنت</b>
+      <code>lib/activation.js</code>
+      <p>ترخيص موقّع بمفتاح خاص، والبرنامج بيتأكد منه بمفتاح عام على الجهاز. مفيش سيرفر ولا اتصال.</p>
+    </div>
+  </div>
+
+  <h2>طريقة العمل</h2>
+  <ol>
+    <li>بتكتب برنامجك كصفحة ويب عادية في <code>app/public</code>.</li>
+    <li>بتفكّ نسخة Node المحمولة لويندوز في مجلد <code>node</code> جنب الملفات.</li>
+    <li>بتفتح <code>installer/setup.iss</code> في Inno Setup وتضغط Compile، فيطلع لك مثبّت واحد.</li>
+    <li>العميل بيثبّت، بيدوس على الأيقونة، البرنامج بيفتح في المتصفح على العنوان المحلي وخلاص.</li>
+  </ol>
+
+  <h2>التنشيط</h2>
+  <p>
+    كل جهاز بيطلع كود ثابت من اسم الجهاز ونظام التشغيل. العميل بيبعتلك الكود، وانت بتعمل له
+    ترخيص موقّع بمفتاحك الخاص، وبتديله نص الترخيص. البرنامج بيتأكد من التوقيع على الجهاز نفسه،
+    وبيشتغل. مفيش اتصال بأي سيرفر، ومفيش حد يقدر يعدّل الترخيص لأنه بيتحقق منه بالمفتاح العام.
+  </p>
+  <pre><span class="c"># عندك انت (مرة واحدة)</span>
+node tools/make-license.js keygen
+
+<span class="c"># على جهاز العميل</span>
+node tools/make-license.js machine
+<span class="c"># A1B2C3D4E5F60718</span>
+
+<span class="c"># عندك انت: بتصدر الترخيص</span>
+node tools/make-license.js --machine A1B2C3D4E5F60718 --customer "صيدلية النور" --expires 2027-12-31</pre>
+
+  <div class="note">
+    <b>ملاحظة صريحة:</b> القالب مش بيوزّع أي ملفات تنفيذية. نسخة Node المحمولة وبرنامج Inno Setup
+    بتنزّلهم انت مرة واحدة على جهازك وقت البناء. المستودع فيه الكود والسكربتات والتوثيق بس.
+  </div>
+
+  <h2>الاختبارات</h2>
+  <p>اختبارات التنشيط بتشتغل بـ <code>node --test</code> بدون أي مكتبة: ترخيص سليم، ترخيص متعدّل، ترخيص بمفتاح تاني، جهاز مختلف، تاريخ انتهاء، وترخيص ANY.</p>
+  <pre>npm test</pre>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>offline-app-kit — قالب مفتوح المصدر.</span>
+    <span>MIT</span>
+  </div>
+</footer>
+</body>
+</html>

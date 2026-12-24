@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامجي — نسخة تجريبية</title>
+<style>
+  :root{--ink:#101828;--muted:#667085;--line:#E4E7EC;--bg:#F8F9FB;--brand:#0B5F4F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.8}
+  .wrap{width:min(820px,92vw);margin:0 auto;padding:28px 0 60px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--brand);padding-bottom:14px;margin-bottom:24px}
+  h1{font-size:24px;margin:0}
+  .tag{font-size:13px;color:var(--muted)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--muted)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  input{flex:1 1 200px;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px}
+  button{font:inherit;padding:11px 18px;border-radius:10px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line)}
+  th{background:#F1F6F4;font-size:14px}
+  td.num{text-align:end;font-variant-numeric:tabular-nums}
+  .empty{color:var(--muted);font-size:15px;padding:14px 0}
+  .note{font-size:13.5px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>برنامجي — نسخة تجريبية</h1>
+      <div class="tag">ده مثال بسيط جوه القالب: بيانات بتتحفظ على الجهاز نفسه</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <label for="item">أضف صنف</label>
+    <div class="row">
+      <input id="item" type="text" placeholder="اسم الصنف" autocomplete="off">
+      <input id="price" type="text" inputmode="decimal" placeholder="السعر" style="max-width:140px">
+      <button id="add" type="button">إضافة</button>
+    </div>
+    <div class="note">البيانات بتتخزن في المتصفح على الجهاز (localStorage). مفيش أي اتصال بالإنترنت.</div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>الصنف</th><th class="num">السعر</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty">مفيش أصناف لسه.</div>
+    <div style="margin-top:14px"><button class="ghost" id="clear" type="button">مسح الكل</button></div>
+  </div>
+</div>
+
+<script>
+  var KEY = 'demo-items';
+  var rows = document.getElementById('rows');
+  var empty = document.getElementById('empty');
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+  }
+  function save(items) { localStorage.setItem(KEY, JSON.stringify(items)); }
+
+  function render() {
+    var items = load();
+    rows.innerHTML = '';
+    empty.style.display = items.length ? 'none' : 'block';
+    items.forEach(function (item, index) {
+      var tr = document.createElement('tr');
+      var name = document.createElement('td');
+      name.textContent = item.name;
+      var price = document.createElement('td');
+      price.className = 'num';
+      price.textContent = item.price;
+      var action = document.createElement('td');
+      var del = document.createElement('button');
+      del.className = 'ghost';
+      del.textContent = 'حذف';
+      del.style.padding = '4px 10px';
+      del.onclick = function () {
+        var list = load();
+        list.splice(index, 1);
+        save(list);
+        render();
+      };
+      action.appendChild(del);
+      tr.appendChild(name);
+      tr.appendChild(price);
+      tr.appendChild(action);
+      rows.appendChild(tr);
+    });
+  }
+
+  document.getElementById('add').onclick = function () {
+    var name = document.getElementById('item').value.trim();
+    var price = document.getElementById('price').value.trim();
+    if (!name) return;
+    var list = load();
+    list.push({ name: name, price: price || '0' });
+    save(list);
+    document.getElementById('item').value = '';
+    document.getElementById('price').value = '';
+    document.getElementById('item').focus();
+    render();
+  };
+
+  document.getElementById('clear').onclick = function () {
+    if (!confirm('تمسح كل الأصناف؟')) return;
+    save([]);
+    render();
+  };
+
+  render();
+</script>
+</body>
+</html>
